@@ -1,325 +1,218 @@
-Project Journal - Tarasa Historic Story Extractor
-
-Project Details
-
-- Student Name: Yousef Hasan Hamda
-- Student ID: 324986116
-- Academic Advisor: Mr. Boris Gorlik
-- Client: Tarasa (Hi-Tech Company)
-- Start Date: November 2025
-- Expected Completion: June 2026
-
----
-
-Timeline - Milestones
-
-1. Proposal Report - Due: 10.12.2025 - Completed: 07.01.2026 (Late)
-2. alpha Report - Due: 26.01.2026 - Status: In Progress
-3. Landing Page - Due: 28.02.2026 - Status: Planned
-4. Multi-language Support - Due: 31.03.2026 - Status: Planned
-5. Final Report - Due: 02.07.2026 - Status: Planned
-6. Final Exam - Due: 12.07.2026 - Status: Planned
-
----
-
-Meeting Summary with Advisor
-
- Meeting #1 - 12/11/2025 (Kickoff Meeting)
-
-Location: Advisor's Office, Azrieli College
-
-Topics Discussed:
-- Project idea presentation: System for finding historic stories on social media
-- Introduction to client (Tarasa) and their requirements
-- Initial discussion about possible technologies
-
-Decisions Made:
-- Use Node.js + TypeScript for backend
-- Use Next.js 14 for Dashboard
-- Choose PostgreSQL as database
-
-Tasks Completed:
-- Research Facebook scraping options
-- Explore OpenAI API for text classification
-- Prepare initial proposal report
-
----
-
- Meeting #2 - 03/12/2025
-
-Location: Zoom
-
-Topics Discussed:
-- Technology research review
-- System architecture discussion
-- Scraping module planning
-
-Decisions Made:
-- Use Playwright instead of Puppeteer (more stable)
-- Use Apify for Facebook group scraping
-- Implement 3 scraping methods: Playwright, MBasic, Apify
-
-Tasks Completed:
-- Complete proposal report
-- Build scraping POC
-- Start working on database schema
-
-Notes: Proposal report was submitted 28 days late due to workload. Advisor approved continuation.
-
----
-
- Meeting #3 - 24/12/2025
-
-Location: Advisor's Office
-
-Topics Discussed:
-- Successful POC demonstration for Facebook scraping
-- Database model review with Prisma
-- Classification module discussion
-
-Decisions Made:
-- Use GPT-4o-mini for cost efficiency
-- Add confidence score (0-100) for each classification
-- Implement Circuit Breaker pattern to prevent cascading failures
-
-Tasks Completed:
-- Complete classification module
-- Start message generation module
-- Build basic Dashboard
-
----
-
- Meeting #4 - 09/01/2026
-
-Location: Zoom
-
-Topics Discussed:
-- Working classification module demonstration
-- Message generation module review
-- Initial Dashboard walkthrough
-
-Decisions Made:
-- Add support for Hebrew, Arabic, and English messages
-- Limit to 20 messages per day (Facebook restriction)
-- Add human-like delays (2-6 seconds) between messages
-
-Tasks Completed:
-- Complete message sending module
-- Add charts and statistics to Dashboard
-- Prepare alpha report
-
----
-
-### Meeting #5 - 19/01/2026
-
-Location: Advisor's Office
-
-Topics Discussed:
-- Complete system review
-- Alpha report discussion
-- Future work planning
-
-Decisions Made:
-- Add Self-Healing system for automatic error detection and recovery
-- Plan Landing Page for story submission (future work)
-- Add multi-language support to interface (future work)
-
-Future Work Topics Agreed:
-1. Standalone Landing Page for story submission
-2. Admin Prompt Editor interface
-3. Multi-language Dashboard support
-4. Advanced database search
-5. Story quality rating system
-
----
-
- Work Hours Tracking
-
-Week 1 (10-16/11): 15 hours - Initial research, client requirements meeting, project scope definition
-
-Week 2 (17-23/11): 18 hours - Technology research, tool comparison, architecture planning
-
-Week 3 (24-30/11): 22 hours - Development environment setup, POC initiation, Node.js/TypeScript setup
-
-Week 4 (01-07/12): 28 hours - Scraping module development, Playwright integration, Facebook automation
-
-Week 5 (08-14/12): 24 hours - Database schema design with Prisma, migrations, data modeling
-
-Week 6 (15-21/12): 26 hours - AI Classification module with OpenAI, prompt engineering, testing
-
-Week 7 (22-28/12): 28 hours - Classification completion, Circuit Breaker implementation, Dashboard start
-
-Week 8 (29/12-04/01): 30 hours - Message generation module, multi-language support, template system
-
-Week 9 (05-11/01): 32 hours - Message sending module, Facebook Messenger integration, rate limiting
-
-Week 10 (12-18/01): 26 hours - Charts implementation, Self-Healing system, Cron Jobs setup
-
-Week 11 (19-21/01): 18 hours - Testing, bug fixes, code refactoring, performance optimization
-
-Week 12 (22-26/01): 20 hours - Alpha report writing, diagrams creation, documentation
-
-TOTAL: 287 hours
-
----
-
- Problems and Solutions
-
- Problem #1: Facebook Rate Limiting
-- Date: 28/11/2025
-- Description: Facebook blocks rapid requests - receiving 429 error
-- Solution: Added random delays between requests (1-3 seconds), implemented 3 different scraping methods as fallback, limited rate to 100 posts per scraping session
-- Time to Solve: 8 hours
-
- Problem #2: OpenAI API Timeouts
-- Date: 20/12/2025
-- Description: OpenAI API requests occasionally fail with timeout
-- Solution: Implemented Circuit Breaker pattern with retry logic and cooldown periods
-- Time to Solve: 6 hours
-
- Problem #3: Inaccurate Language Detection
-- Date: 02/01/2026
-- Description: Difficulty detecting mixed-language texts (Hebrew + English)
-- Solution: Created regex-based RTL detection for Hebrew and Arabic characters
-- Time to Solve: 4 hours
-
- Problem #4: Prisma Migration Conflicts
-- Date: 06/01/2026
-- Description: Migration conflicts when adding new fields to schema
-- Solution: Reset migrations in development, created unified migration, documented schema
-- Time to Solve: 3 hours
-
- Problem #5: Dashboard Performance Issues
-- Date: 10/01/2026
-- Description: Slow loading with large datasets (1000+ posts)
-- Solution: Implemented pagination, lazy loading, and optimized database queries
-- Time to Solve: 5 hours
-
----
-
- Completed Work (Alpha Report)
-
- Scraping Module
-- Multi-Scraper architecture with 3 methods (Playwright, MBasic, Apify)
-- Automatic group type detection (public/private)
-- Author details extraction (name, profile link, profile picture)
-- Rate limiting handling with exponential backoff
-- Error recovery and retry mechanisms
-
- AI Classification Module
-- Full integration with GPT-4o-mini
-- Confidence score (0-100) for each post
-- Circuit Breaker for failure prevention
-- Batch processing for efficiency
-- Classification caching to reduce API calls
-
- Message Generation Module
-- Automatic language detection (Hebrew/Arabic/English)
-- Personalized messages in author's native language
-- Dynamic link generation with post reference
-- Template system for different message types
-
- Message Sending Module
-- Facebook Messenger automation
-- Daily quotas (20 messages maximum)
-- Human-like delays (2-6 seconds random)
-- Session management and cookie handling
-- Delivery status tracking
-
- Dashboard
-- Full admin interface in Next.js 14
-- Interactive charts (Activity Charts, Classification Distribution)
-- Real-time Debug Console for monitoring
-- Post management with filters and search
-- Responsive design for all devices
-
- Infrastructure
-- PostgreSQL database with Prisma ORM
-- Automated Cron Jobs for scheduling
-- Self-Healing system for error detection and recovery
-- Comprehensive logging with Winston
-- Environment-based configuration
-
----
-
- Future Work (After Alpha Report)
-
- February 2026 - Landing Page
-- Create standalone landing page for story submission
-- RTL support for Hebrew and Arabic
-- Copy Text button with Clipboard API and fallback
-- Automatic redirect to tarasa.me after copying
-- Mobile-responsive design
-
-### March 2026 - Interface Improvements
-- Admin Prompt Editor interface
-- Multi-language Dashboard support (Hebrew, Arabic, English)
-- Advanced search (by author, text, date, group)
-- Export search results to CSV/Excel
-
- April-May 2026 - Advanced Features
-- Story quality rating system (1-5 stars)
-- Push notifications for high-quality stories
-- Telegram Bot integration for remote monitoring
-- A/B Testing system for different message templates
-- Automated weekly email reports
-- AI-powered duplicate story detection
-
- June 2026 - Completion
-- Comprehensive acceptance testing
-- Final report writing
-- Final exam preparation
-- System deployment and handover to client
-
----
-
- Learning Resources
-
- Official Documentation Studied:
-- Playwright: [text](url)
-- OpenAI API: [text](url)
-- Prisma ORM: [text](url)
-- Next.js 14: [text](url)
-- Express.js: [text](url)
-- Tailwind CSS: [text](url)
-- Winston Logger: [text](url)
-- PostgreSQL: [text](url)
-
- New Tools Learned:
-- Playwright - Browser automation, more stable than Puppeteer
-- Prisma - Modern ORM with excellent TypeScript support
-- Recharts - React charting library
-- Winston - Professional logging system
-- Apify - Web scraping platform
-
----
-
- Insights and Lessons Learned
-
- What I Learned:
-1. Architecture Planning - Important to invest time in planning before coding
-2. Circuit Breaker Pattern - Critical when working with external APIs
-3. Multi-Strategy Pattern - Enables fallback when one strategy fails
-4. TypeScript Strict Mode - Prevents many bugs during development
-5. Documentation - Writing docs during development saves time later
-
- What I Would Do Differently:
-1. Start the proposal report earlier (was submitted late)
-2. Write unit tests from the beginning
-3. Document code while developing, not at the end
-4. Set up CI/CD pipeline earlier in the project
-
- Advisor Quote:
-"The project demonstrates impressive architecture and proper use of modern technologies. Continue at this pace."
-
----
-
- Contact Information
-
-- GitHub Repository: https://github.com/yousef-hamda/tarasa-historic-extractor
-- Student Email: yousef.hamda@student.jce.ac.il
-- Advisor Email: boris.gorlik@jce.ac.il
-
----
-
-Last Updated: 21/01/2026
+<html><head></head><body><h1>Project Journal — Tarasa Historic Story Extractor</h1>
+<p><strong>Project Status: Completed ✅ — all planned milestones delivered. The system is live in production at https://tarasa-history.com.</strong></p>
+<hr>
+<h2>Project Details</h2>
+<ul>
+<li><strong>Student Name:</strong> Yousef Hasan Hamda</li>
+<li><strong>Student ID:</strong> 324986116</li>
+<li><strong>Academic Advisor:</strong> Mr. Boris Gorlik</li>
+<li><strong>Client:</strong> Tarasa (Hi-Tech Company)</li>
+<li><strong>Start Date:</strong> November 2025</li>
+<li><strong>Completion Date:</strong> June 2026</li>
+</ul>
+<hr>
+<h2>Timeline — Milestones</h2>
+
+Milestone | Due | Status
+-- | -- | --
+Proposal Report | 10.12.2025 | ✅ Completed 07.01.2026 (Late)
+Alpha Report | 26.01.2026 | ✅ Completed
+Landing Page | 28.02.2026 | ✅ Completed
+Multi-language Support | 31.03.2026 | ✅ Completed
+Final Report | 02.07.2026 | ✅ Completed (June 2026)
+Final Exam | 12.07.2026 | 🗓️ Scheduled
+
+
+<p><strong>TOTAL: 629 hours</strong> (Alpha phase: 287h · Post-alpha phase: 342h)</p>
+<hr>
+<h2>Problems and Solutions</h2>
+<h3>Problem #1 — Facebook Rate Limiting</h3>
+<ul>
+<li><strong>Date:</strong> 28/11/2025</li>
+<li><strong>Description:</strong> Facebook blocks rapid requests — receiving 429 errors.</li>
+<li><strong>Solution:</strong> Added random delays (1–3s), implemented 3 fallback scraping methods, limited to 100 posts per session.</li>
+<li><strong>Time to Solve:</strong> 8 hours</li>
+</ul>
+<h3>Problem #2 — OpenAI API Timeouts</h3>
+<ul>
+<li><strong>Date:</strong> 20/12/2025</li>
+<li><strong>Description:</strong> OpenAI API requests occasionally fail with timeouts.</li>
+<li><strong>Solution:</strong> Implemented Circuit Breaker pattern with retry logic and cooldown periods.</li>
+<li><strong>Time to Solve:</strong> 6 hours</li>
+</ul>
+<h3>Problem #3 — Inaccurate Language Detection</h3>
+<ul>
+<li><strong>Date:</strong> 02/01/2026</li>
+<li><strong>Description:</strong> Difficulty detecting mixed-language texts (Hebrew + English).</li>
+<li><strong>Solution:</strong> Created regex-based RTL detection for Hebrew and Arabic characters.</li>
+<li><strong>Time to Solve:</strong> 4 hours</li>
+</ul>
+<h3>Problem #4 — Prisma Migration Conflicts</h3>
+<ul>
+<li><strong>Date:</strong> 06/01/2026</li>
+<li><strong>Description:</strong> Migration conflicts when adding new fields to the schema.</li>
+<li><strong>Solution:</strong> Reset migrations in development, created a unified migration, documented the schema.</li>
+<li><strong>Time to Solve:</strong> 3 hours</li>
+</ul>
+<h3>Problem #5 — Dashboard Performance Issues</h3>
+<ul>
+<li><strong>Date:</strong> 10/01/2026</li>
+<li><strong>Description:</strong> Slow loading with large datasets (1000+ posts).</li>
+<li><strong>Solution:</strong> Implemented pagination, lazy loading, and optimized database queries.</li>
+<li><strong>Time to Solve:</strong> 5 hours</li>
+</ul>
+<h3>Problem #6 — Facebook Session Expiration in Production</h3>
+<ul>
+<li><strong>Date:</strong> 18/02/2026</li>
+<li><strong>Description:</strong> Authenticated Facebook sessions expire periodically and break scraping/sending; a non-technical admin needs to renew access without touching code.</li>
+<li><strong>Solution:</strong> Added session-validity checks surfaced in the dashboard and Telegram bot, plus a guided renewal flow so the admin can refresh the session without technical setup.</li>
+<li><strong>Time to Solve:</strong> 7 hours</li>
+</ul>
+<h3>Problem #7 — Prisma Migrations on Railway Deployment</h3>
+<ul>
+<li><strong>Date:</strong> 30/04/2026</li>
+<li><strong>Description:</strong> Database migrations failed during Railway deployment and the server did not bind correctly.</li>
+<li><strong>Solution:</strong> Added <code>prisma migrate deploy</code> to the release step and bound the server to <code>0.0.0.0</code>; verified environment configuration.</li>
+<li><strong>Time to Solve:</strong> 5 hours</li>
+</ul>
+<h3>Problem #8 — Cloudflare SSL Handshake on Custom Domain</h3>
+<ul>
+<li><strong>Date:</strong> 08/05/2026</li>
+<li><strong>Description:</strong> SSL errors when mapping the custom domain tarasa-history.com through Cloudflare.</li>
+<li><strong>Solution:</strong> Configured the correct Cloudflare SSL mode and DNS records to establish a valid end-to-end HTTPS connection.</li>
+<li><strong>Time to Solve:</strong> 4 hours</li>
+</ul>
+<h3>Problem #9 — Embedding the Next.js Dashboard inside Express</h3>
+<ul>
+<li><strong>Date:</strong> 13/05/2026</li>
+<li><strong>Description:</strong> Routing conflicts when serving the Next.js 14 dashboard from the Express backend.</li>
+<li><strong>Solution:</strong> Configured a custom server / proper request handling so the API and dashboard routes coexist without conflicts.</li>
+<li><strong>Time to Solve:</strong> 4 hours</li>
+</ul>
+<hr>
+<h2>Completed Work — Alpha Phase</h2>
+<p><strong>Scraping Module</strong></p>
+<ul>
+<li>Multi-Scraper architecture with 3 methods (Playwright, MBasic, Apify)</li>
+<li>Automatic group type detection (public/private)</li>
+<li>Author details extraction (name, profile link, profile picture)</li>
+<li>Rate-limiting handling with exponential backoff</li>
+<li>Error recovery and retry mechanisms</li>
+</ul>
+<p><strong>AI Classification Module</strong></p>
+<ul>
+<li>Full integration with GPT-4o-mini</li>
+<li>Confidence score (0–100) for each post</li>
+<li>Circuit Breaker for failure prevention</li>
+<li>Batch processing for efficiency</li>
+<li>Classification caching to reduce API calls</li>
+</ul>
+<p><strong>Message Generation Module</strong></p>
+<ul>
+<li>Automatic language detection (Hebrew/Arabic/English)</li>
+<li>Personalized messages in the author's native language</li>
+<li>Dynamic link generation with post reference</li>
+<li>Template system for different message types</li>
+</ul>
+<p><strong>Message Sending Module</strong></p>
+<ul>
+<li>Facebook Messenger automation</li>
+<li>Daily quotas (20 messages maximum)</li>
+<li>Human-like delays (2–6 seconds, randomized)</li>
+<li>Session management and cookie handling</li>
+<li>Delivery-status tracking</li>
+</ul>
+<p><strong>Dashboard</strong></p>
+<ul>
+<li>Full admin interface in Next.js 14</li>
+<li>Interactive charts (activity, classification distribution)</li>
+<li>Real-time debug console for monitoring</li>
+<li>Post management with filters and search</li>
+<li>Responsive design for all devices</li>
+</ul>
+<p><strong>Infrastructure</strong></p>
+<ul>
+<li>PostgreSQL database with Prisma ORM</li>
+<li>Automated Cron Jobs for scheduling</li>
+<li>Self-Healing system for error detection and recovery</li>
+<li>Comprehensive logging with Winston</li>
+<li>Environment-based configuration</li>
+</ul>
+<hr>
+<h2>Completed Work — Post-Alpha Phase (February–June 2026)</h2>
+<p><strong>Landing Page</strong></p>
+<ul>
+<li>Standalone story-submission landing page</li>
+<li>Full RTL support (Hebrew/Arabic)</li>
+<li>Copy-text button (Clipboard API + fallback)</li>
+<li>Mobile-responsive design</li>
+</ul>
+<p><strong>Admin Tools</strong></p>
+<ul>
+<li>No-code Prompt Editor (adjust AI prompts without changing code)</li>
+<li>Multi-language Dashboard (Hebrew / Arabic / English)</li>
+<li>Advanced search (author, text, date, group) + CSV/Excel export</li>
+</ul>
+<p><strong>Telegram Control Bot</strong></p>
+<ul>
+<li>Full remote control via <code>/menu</code> (Status &amp; Health, Run Now, Posts, Messages, Groups, Session, Settings, Prompts, Search, Logs, Backup)</li>
+<li>Free-chat mode — ask the bot any question about the system</li>
+<li>Real-time alerts on important events</li>
+</ul>
+<p><strong>Reporting &amp; Automation</strong></p>
+<ul>
+<li>Automated email reports to the admin via Resend (full post details: author, group, confidence, date, text, links)</li>
+<li>Self-Healing improvements for error detection and recovery</li>
+</ul>
+<p><strong>Deployment (Production)</strong></p>
+<ul>
+<li>Deployed to Railway with the custom domain tarasa-history.com + SSL</li>
+<li>Database migrations, environment configuration, continuous uptime</li>
+<li>Acceptance testing with the client (Tarasa)</li>
+</ul>
+<p><strong>Deliverables</strong></p>
+<ul>
+<li>Final report, presentation, and demo video</li>
+</ul>
+<hr>
+<h2>Project Status</h2>
+<p><strong>Completed.</strong> All planned milestones were delivered. The system runs live in production at https://tarasa-history.com and has been validated by the client over an extended period of active use.</p>
+<hr>
+<h2>Learning Resources</h2>
+<p><strong>Official Documentation Studied:</strong> Playwright, OpenAI API, Prisma ORM, Next.js 14, Express.js, Tailwind CSS, Winston Logger, PostgreSQL, Telegram Bot API, Resend, Railway.</p>
+<p><strong>New Tools Learned:</strong></p>
+<ul>
+<li><strong>Playwright</strong> — browser automation, more stable than Puppeteer</li>
+<li><strong>Prisma</strong> — modern ORM with excellent TypeScript support</li>
+<li><strong>Recharts</strong> — React charting library</li>
+<li><strong>Winston</strong> — professional logging system</li>
+<li><strong>Apify</strong> — web scraping platform</li>
+<li><strong>Telegram Bot API</strong> — remote control and notifications</li>
+<li><strong>Railway</strong> — production deployment platform</li>
+</ul>
+<hr>
+<h2>Insights and Lessons Learned</h2>
+<p><strong>What I Learned:</strong></p>
+<ul>
+<li><strong>Architecture Planning</strong> — invest time in planning before coding</li>
+<li><strong>Circuit Breaker Pattern</strong> — critical when working with external APIs</li>
+<li><strong>Multi-Strategy Pattern</strong> — enables fallback when one strategy fails</li>
+<li><strong>TypeScript Strict Mode</strong> — prevents many bugs during development</li>
+<li><strong>Documentation</strong> — writing docs during development saves time later</li>
+<li><strong>Production ≠ Local</strong> — deployment surfaced new issues (sessions, SSL, migrations) that required dedicated debugging</li>
+</ul>
+<p><strong>What I Would Do Differently:</strong></p>
+<ul>
+<li>Start the proposal report earlier (it was submitted late)</li>
+<li>Write unit tests from the beginning</li>
+<li>Document code while developing, not at the end</li>
+<li>Set up a CI/CD pipeline earlier in the project</li>
+</ul>
+<p><strong>Advisor Quote:</strong> "The project demonstrates impressive architecture and proper use of modern technologies. Continue at this pace."</p>
+<hr>
+<h2>Contact Information</h2>
+<ul>
+<li><strong>GitHub Repository:</strong> https://github.com/yousef-hamda/tarasa-historic-extractor</li>
+<li><strong>Student Email:</strong> yousef.hamda@student.jce.ac.il</li>
+<li><strong>Advisor Email:</strong> boris.gorlik@jce.ac.il</li>
+</ul></body></html>
